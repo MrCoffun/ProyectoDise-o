@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+
+  <header class="app-header d-flex flex-wrap align-items-center justify-content-between">
+  <div>
+    <h1 class="app-title fs-4">Panel Admin</h1>
+    <div class="text-muted">Administración del sistema</div>
+  </div>
+
+  <ul class="nav nav-pills">
+    <li class="nav-item">
+      <a href="/logout" class="nav-link text-danger">Cerrar sesión</a>
+    </li>
+  </ul>
+</header>
+
+  <section class="app-card">
+  <ul class="nav nav-tabs" id="adminTab" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button class="nav-link active" id="crear-tab" data-bs-toggle="tab" data-bs-target="#crear" type="button" role="tab">
+      Crear usuario
+    </button>
+  </li>
+
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="usuarios-tab" data-bs-toggle="tab" data-bs-target="#usuarios" type="button" role="tab">
+      Usuarios
+    </button>
+  </li>
+
+  <li class="nav-item" role="presentation">
+  <button class="nav-link" id="horarios-tab" data-bs-toggle="tab" data-bs-target="#horarios" type="button" role="tab">
+    Horarios médicos
+  </button>
+</li>
+</ul>
+
+
+  <div class="tab-content mt-3">
+  <div class="tab-pane fade show active" id="crear" role="tabpanel">
+    <h3>Crear usuario</h3>
+
+    <form id="crearUsuarioForm">
+      <div class="mb-3">
+        <label class="form-label">Rol</label>
+        <select class="form-select" id="rol" required>
+          <option value="">Seleccione un rol</option>
+          <option value="recepcionista">Recepcionista</option>
+          <option value="medico">Médico</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" class="form-control" id="nombre" required>
+      </div>
+
+      <div class="mb-3 medico-campo d-none">
+        <label class="form-label">Apellido</label>
+        <input type="text" class="form-control" id="apellido">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Usuario</label>
+        <input type="text" class="form-control" id="usuario" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Contraseña</label>
+        <input type="password" class="form-control" id="password" required>
+      </div>
+
+      <div class="mb-3 medico-campo d-none">
+        <label class="form-label">DNI</label>
+        <input type="text" class="form-control" id="dni">
+      </div>
+
+      <div class="mb-3 medico-campo d-none">
+        <label class="form-label">Código médico</label>
+        <input type="text" class="form-control" id="codigo_medico">
+      </div>
+
+      <div class="mb-3 medico-campo d-none">
+        <label class="form-label">Edad</label>
+        <input type="number" class="form-control" id="edad">
+      </div>
+
+      <div class="mb-3 medico-campo d-none">
+        <label class="form-label">Especialidad</label>
+        <input type="text" class="form-control" id="especialidad">
+      </div>
+
+      <div class="mb-3 medico-campo d-none">
+        <label class="form-label">Teléfono</label>
+        <input type="text" class="form-control" id="telefono">
+      </div>
+
+      <div class="mb-3 medico-campo d-none">
+        <label class="form-label">Correo</label>
+        <input type="email" class="form-control" id="correo">
+      </div>
+
+      <button type="submit" class="btn btn-primary">Crear usuario</button>
+    </form>
+  </div>
+
+    <div class="tab-pane fade" id="usuarios" role="tabpanel">
+    <h3>Usuarios</h3>
+
+    <table class="table table-striped mt-3">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Usuario</th>
+          <th>Rol</th>
+          <th>Especialidad</th>
+          <th>Código médico</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tablaUsuarios"></tbody>
+    </table>
+  </div>
+
+  <div class="tab-pane fade" id="horarios" role="tabpanel">
+  <h3>Horarios médicos</h3>
+
+  <form id="horarioMedicoForm" class="mb-4">
+    <div class="mb-3">
+      <label class="form-label">Médico</label>
+      <select class="form-select" id="horarioMedicoId" required>
+        <option value="">Seleccione un médico</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Día</label>
+      <select class="form-select" id="horarioDia" required>
+        <option value="">Seleccione un día</option>
+        <option value="lunes">Lunes</option>
+        <option value="martes">Martes</option>
+        <option value="miercoles">Miércoles</option>
+        <option value="jueves">Jueves</option>
+        <option value="viernes">Viernes</option>
+        <option value="sabado">Sábado</option>
+        <option value="domingo">Domingo</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Hora inicio</label>
+      <input type="time" class="form-control" id="horarioInicio" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Hora fin</label>
+      <input type="time" class="form-control" id="horarioFin" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Duración cita</label>
+      <input type="number" class="form-control" id="horarioDuracion" value="30" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Crear horario</button>
+  </form>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>Médico</th>
+            <th>Especialidad</th>
+            <th>Día</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+            <th>Duración</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody id="tablaHorariosMedicos"></tbody>
+    </table>
+    </div>
+    </div>
+    </section>
+
+    <script>
+  document.getElementById('rol').addEventListener('change', e => {
+    const esMedico = e.target.value === 'medico';
+
+    document.querySelectorAll('.medico-campo').forEach(campo => {
+      campo.classList.toggle('d-none', !esMedico);
+    });
+  });
+
+  document.getElementById('crearUsuarioForm').addEventListener('submit', e => {
+    e.preventDefault();
+
+    const usuario = {
+      rol: document.getElementById('rol').value,
+      nombre: document.getElementById('nombre').value,
+      apellido: document.getElementById('apellido').value,
+      usuario: document.getElementById('usuario').value,
+      password: document.getElementById('password').value,
+      dni: document.getElementById('dni').value,
+      codigo_medico: document.getElementById('codigo_medico').value,
+      edad: document.getElementById('edad').value,
+      especialidad: document.getElementById('especialidad').value,
+      telefono: document.getElementById('telefono').value,
+      correo: document.getElementById('correo').value
+    };
+
+    fetch('/admin/usuarios', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(usuario)
+    })
+      .then(async res => {
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || 'Error al crear usuario');
+        }
+
+        return data;
+      })
+      .then(data => {
+        alert(data.mensaje);
+        document.getElementById('crearUsuarioForm').reset();
+
+        document.querySelectorAll('.medico-campo').forEach(campo => {
+          campo.classList.add('d-none');
+        });
+
+        cargarUsuarios();
+      })
+      .catch(err => {
+        alert(err.message);
+      });
+  });
+
+  function cargarUsuarios() {
+    fetch('/admin/usuarios')
+      .then(res => res.json())
+      .then(data => {
+        const tbody = document.getElementById('tablaUsuarios');
+        tbody.innerHTML = '';
+
+        data.forEach(u => {
+          const tr = document.createElement('tr');
+
+          const estaActivo = u.activo !== 0;
+          const botonActivo = estaActivo
+            ? `<button class="btn btn-warning btn-sm" onclick="cambiarActivoUsuario(${u.id}, 0)">Desactivar</button>`
+            : `<button class="btn btn-success btn-sm" onclick="cambiarActivoUsuario(${u.id}, 1)">Activar</button>`;
+
+          tr.innerHTML = `
+            <td>${u.id}</td>
+            <td>${u.apellido ? `${u.nombre} ${u.apellido}` : u.nombre}</td>
+            <td>${u.usuario}</td>
+            <td>${u.rol}</td>
+            <td>${u.especialidad || '-'}</td>
+            <td>${u.codigo_medico || '-'}</td>
+            <td>${estaActivo ? 'Activo' : 'Inactivo'}</td>
+            <td>${u.rol === 'admin' ? '-' : botonActivo}</td>
+          `;
+
+          tbody.appendChild(tr);
+        });
+      });
+  }
+
+  document.getElementById('horarioMedicoForm').addEventListener('submit', e => {
+  e.preventDefault();
+
+  const horario = {
+    medico_id: document.getElementById('horarioMedicoId').value,
+    dia_semana: document.getElementById('horarioDia').value,
+    hora_inicio: document.getElementById('horarioInicio').value,
+    hora_fin: document.getElementById('horarioFin').value,
+    duracion_cita: Number(document.getElementById('horarioDuracion').value)
+  };
+
+  fetch('/admin/horarios-medico', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(horario)
+  })
+    .then(async res => {
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Error al crear horario');
+      }
+
+      return data;
+    })
+    .then(data => {
+      alert(data.mensaje);
+      document.getElementById('horarioMedicoForm').reset();
+      document.getElementById('horarioDuracion').value = 30;
+      cargarHorariosAdmin();
+    })
+    .catch(err => {
+      alert(err.message);
+    });
+  });
+
+function cargarMedicosAdmin() {
+  fetch('/admin/medicos')
+    .then(res => res.json())
+    .then(data => {
+      const select = document.getElementById('horarioMedicoId');
+      select.innerHTML = '<option value="">Seleccione un médico</option>';
+
+      data.forEach(medico => {
+        const option = document.createElement('option');
+        option.value = medico.id;
+        option.textContent = `Dr. ${medico.apellido} ${medico.nombre} - ${medico.especialidad}`;
+        select.appendChild(option);
+      });
+    })
+    .catch(err => {
+      alert('Error al cargar médicos');
+      console.error(err);
+    });
+}
+
+function cargarHorariosAdmin() {
+  fetch('/admin/horarios-medico')
+    .then(res => res.json())
+    .then(data => {
+      const tbody = document.getElementById('tablaHorariosMedicos');
+      tbody.innerHTML = '';
+
+      if (data.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="text-center">No hay horarios registrados.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      data.forEach(h => {
+        const tr = document.createElement('tr');
+
+        tr.id = `horario-${h.id}`;
+
+            tr.innerHTML = `
+              <td>Dr. ${h.apellido} ${h.nombre}</td>
+              <td>${h.especialidad}</td>
+              <td>${h.dia_semana}</td>
+              <td>${h.hora_inicio}</td>
+              <td>${h.hora_fin}</td>
+              <td>${h.duracion_cita} min</td>
+              <td>
+                <button class="btn btn-primary btn-sm" onclick="editarHorario(${h.id}, ${h.medico_id}, '${h.dia_semana}', '${h.hora_inicio}', '${h.hora_fin}', ${h.duracion_cita})">
+                  Editar
+                </button>
+                <button class="btn btn-danger btn-sm" onclick="eliminarHorario(${h.id})">
+                  Eliminar
+                </button>
+              </td>
+            `;
+
+        tbody.appendChild(tr);
+      });
+    })
+    .catch(err => {
+      alert('Error al cargar horarios');
+      console.error(err);
+    });
+}
+
+function editarHorario(id, medicoId, diaSemana, horaInicio, horaFin, duracionCita) {
+  const fila = document.getElementById(`horario-${id}`);
+
+  fila.innerHTML = `
+    <td colspan="7">
+      <div class="row g-2">
+        <div class="col-md-3">
+          <select class="form-select" id="editMedico-${id}">
+            ${document.getElementById('horarioMedicoId').innerHTML}
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <select class="form-select" id="editDia-${id}">
+            <option value="lunes">Lunes</option>
+            <option value="martes">Martes</option>
+            <option value="miercoles">Miércoles</option>
+            <option value="jueves">Jueves</option>
+            <option value="viernes">Viernes</option>
+            <option value="sabado">Sábado</option>
+            <option value="domingo">Domingo</option>
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <input type="time" class="form-control" id="editInicio-${id}" value="${horaInicio}">
+        </div>
+
+        <div class="col-md-2">
+          <input type="time" class="form-control" id="editFin-${id}" value="${horaFin}">
+        </div>
+
+        <div class="col-md-1">
+          <input type="number" class="form-control" id="editDuracion-${id}" value="${duracionCita}">
+        </div>
+
+        <div class="col-md-2">
+          <button class="btn btn-success btn-sm" onclick="guardarHorario(${id})">Guardar</button>
+          <button class="btn btn-secondary btn-sm" onclick="cargarHorariosAdmin()">Cancelar</button>
+        </div>
+      </div>
+    </td>
+  `;
+
+  document.getElementById(`editMedico-${id}`).value = medicoId;
+  document.getElementById(`editDia-${id}`).value = diaSemana;
+}
+
+function guardarHorario(id) {
+  const horario = {
+    medico_id: document.getElementById(`editMedico-${id}`).value,
+    dia_semana: document.getElementById(`editDia-${id}`).value,
+    hora_inicio: document.getElementById(`editInicio-${id}`).value,
+    hora_fin: document.getElementById(`editFin-${id}`).value,
+    duracion_cita: Number(document.getElementById(`editDuracion-${id}`).value)
+  };
+
+  fetch(`/admin/horarios-medico/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(horario)
+  })
+    .then(async res => {
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Error al actualizar horario');
+      }
+
+      return data;
+    })
+    .then(data => {
+      alert(data.mensaje);
+      cargarHorariosAdmin();
+    })
+    .catch(err => {
+      alert(err.message);
+    });
+}
+
+function eliminarHorario(id) {
+  if (!confirm('¿Seguro que quieres eliminar este horario?')) {
+    return;
+  }
+
+  fetch(`/admin/horarios-medico/${id}`, {
+    method: 'DELETE'
+  })
+    .then(async res => {
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Error al eliminar horario');
+      }
+
+      return data;
+    })
+    .then(data => {
+      alert(data.mensaje);
+      cargarHorariosAdmin();
+    })
+    .catch(err => {
+      alert(err.message);
+    });
+}
+
+function cambiarActivoUsuario(id, activo) {
+  const accion = activo === 1 ? 'activar' : 'desactivar';
+
+  if (!confirm(`¿Seguro que quieres ${accion} este usuario?`)) {
+    return;
+  }
+
+  fetch(`/admin/usuarios/${id}/activo`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ activo })
+  })
+    .then(async res => {
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Error al actualizar usuario');
+      }
+
+      return data;
+    })
+    .then(data => {
+      alert(data.mensaje);
+      cargarUsuarios();
+      cargarMedicosAdmin();
+    })
+    .catch(err => {
+      alert(err.message);
+    });
+}
+
+  document.getElementById('usuarios-tab').addEventListener('shown.bs.tab', () => {
+    cargarUsuarios();
+  });
+
+  document.getElementById('horarios-tab').addEventListener('shown.bs.tab', () => {
+  cargarMedicosAdmin();
+  cargarHorariosAdmin();
+});
+
+
+
+    cargarUsuarios();
+    cargarMedicosAdmin();
+    cargarHorariosAdmin();
+
+
+  
+    </script>
+
+    </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

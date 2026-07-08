@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema Clínica</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+<header class="app-header d-flex flex-wrap align-items-center justify-content-between">
+  <div>
+    <h1 class="app-title fs-4">Sistema Clínica</h1>
+    <div class="text-muted">Panel de recepción</div>
+  </div>
+
+  <ul class="nav nav-pills">
+    <li class="nav-item dropdown">
+      <a
+        class="nav-link dropdown-toggle active"
+        href="#"
+        role="button"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+      >
+        Perfil
+      </a>
+
+      <ul class="dropdown-menu">
+        <li>
+          <a class="dropdown-item" href="#" onclick="mostrarMiPerfil()">Información</a>
+        </li>
+        <li>
+          <a class="dropdown-item text-danger" href="/logout">Cerrar sesión</a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</header>
+<section class="app-card">
+  <ul class="nav nav-tabs" id="myTab" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button class="nav-link active" id="registro-tab" data-bs-toggle="tab" data-bs-target="#registro" type="button" role="tab">
+      Registro
+    </button>
+  </li>
+
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="lista-tab" data-bs-toggle="tab" data-bs-target="#lista" type="button" role="tab">
+      Lista
+    </button>
+  </li>
+
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="cita-tab" data-bs-toggle="tab" data-bs-target="#cita" type="button" role="tab">
+      Agendar cita
+    </button>
+  </li>
+
+  <li class="nav-item" role="presentation">
+  <button class="nav-link" id="agenda-tab" data-bs-toggle="tab" data-bs-target="#agenda" type="button" role="tab">
+    Citas
+  </button>
+</li>
+</ul>
+
+<div class="tab-content mt-3" id="myTabContent">
+  <!-- Pestaña Registro -->
+  <div class="tab-pane fade show active" id="registro" role="tabpanel">
+    <form id="pacienteForm" class="mb-4">
+      <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" class="form-control" id="nombre" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Apellido</label>
+        <input type="text" class="form-control" id="apellido" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">DNI</label>
+        <input type="text" class="form-control" id="dni" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Teléfono</label>
+        <input type="text" class="form-control" id="telefono">
+      </div>
+
+      <button type="submit" class="btn btn-primary">Registrar</button>
+    </form>
+  </div>
+
+  <!-- Pestaña Lista -->
+  <div class="tab-pane fade" id="lista" role="tabpanel">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>DNI</th>
+          <th>Teléfono</th>
+          <th>Fecha Registro</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tablaPacientes"></tbody>
+    </table>
+  </div>
+
+  <!-- Pestaña Agendar cita -->
+  <div class="tab-pane fade" id="cita" role="tabpanel">
+    <form id="citaForm" class="mb-4">
+      <div class="mb-3">
+        <label class="form-label">Paciente</label>
+        <select class="form-select" id="pacienteSelect" required>
+          <option value="">Seleccione un paciente</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">DNI</label>
+        <input type="text" class="form-control" id="citaDni" readonly>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Teléfono</label>
+        <input type="text" class="form-control" id="citaTelefono" readonly>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Especialidad</label>
+        <select class="form-select" id="especialidadSelect" required>
+          <option value="">Seleccione una especialidad</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Médico</label>
+        <select class="form-select" id="medicoSelect" required>
+          <option value="">Seleccione un médico</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Fecha</label>
+        <input type="date" class="form-control" id="fechaCita" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Horario disponible</label>
+        <select class="form-select" id="horarioSelect" required>
+          <option value="">Seleccione un horario</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Agendar cita</button>
+    </form>
+  </div>
+
+
+<!-- Pestaña Citas -->
+ <div class="tab-pane fade" id="agenda" role="tabpanel">
+  <div class="row g-3 mb-3">
+    <div class="col-md-3">
+      <label class="form-label">Fecha</label>
+      <input type="date" class="form-control" id="filtroFecha">
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Especialidad</label>
+      <select class="form-select" id="filtroEspecialidad">
+        <option value="">Todas</option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Médico</label>
+      <select class="form-select" id="filtroMedico">
+        <option value="">Todos</option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Estado</label>
+      <select class="form-select" id="filtroEstado">
+        <option value="">Todos</option>
+        <option value="pendiente">Pendiente</option>
+        <option value="atendida">Atendida</option>
+        <option value="no_asistio">No asistió</option>
+        <option value="cancelada">Cancelada</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="btn btn-primary mb-3" id="buscarCitasBtn">Buscar</button>
+  <button class="btn btn-secondary mb-3" id="limpiarFiltrosBtn">Limpiar</button>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Hora</th>
+        <th>Paciente</th>
+        <th>Médico</th>
+        <th>Especialidad</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tablaAgendaCitas"></tbody>
+    </table>
+</div>
+</div>
+</section>
+
+
+    <div class="modal fade" id="perfilModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Mi perfil</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body" id="perfilContenido">
+        Cargando...
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+  <script>
+    const form = document.getElementById('pacienteForm');
+
+    function cargarPacientes() {
+  fetch('/pacientes')
+    .then(res => res.json())
+    .then(data => {
+      const tbody = document.getElementById('tablaPacientes');
+      tbody.innerHTML = '';
+      data.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.id = `fila-${p.id}`;
+        tr.innerHTML = `
+          <td>${p.id}</td>
+          <td>${p.nombre}</td>
+          <td>${p.apellido}</td>
+          <td>${p.dni}</td>
+          <td>${p.telefono}</td>
+          <td>${p.fecha_registro}</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="editarPaciente(${p.id})">Editar</button>
+            <button class="btn btn-danger btn-sm" onclick="eliminarPaciente(${p.id})">Eliminar</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+
+      });
+    });
+}
+
+function editarPaciente(id) {
+  const fila = document.querySelector(`#fila-${id}`);
+  const celdas = fila.querySelectorAll("td");
+
+  // Guardar valores actuales
+  const nombre = celdas[1].innerText;
+  const apellido = celdas[2].innerText;
+  const dni = celdas[3].innerText;
+  const telefono = celdas[4].innerText;
+
+  // Convertir en inputs
+  celdas[1].innerHTML = `<input type="text" class="form-control form-control-sm" value="${nombre}">`;
+  celdas[2].innerHTML = `<input type="text" class="form-control form-control-sm" value="${apellido}">`;
+  celdas[3].innerHTML = `<input type="text" class="form-control form-control-sm" value="${dni}">`;
+  celdas[4].innerHTML = `<input type="text" class="form-control form-control-sm" value="${telefono}">`;
+
+  // Reemplazar acciones
+  celdas[6].innerHTML = `
+    <button class="btn btn-success btn-sm" onclick="guardarEdicion(${id})">Guardar</button>
+    <button class="btn btn-secondary btn-sm" onclick="cargarPacientes()">Cancelar</button>
+  `;
+}
+
+function guardarEdicion(id) {
+  const fila = document.querySelector(`#fila-${id}`);
+
+  const nombre = fila.querySelector("td:nth-child(2) input").value;
+  const apellido = fila.querySelector("td:nth-child(3) input").value;
+  const dni = fila.querySelector("td:nth-child(4) input").value;
+  const telefono = fila.querySelector("td:nth-child(5) input").value;
+
+  const paciente = { nombre, apellido, dni, telefono };
+
+ console.log("Enviando PUT a:", `http://localhost:3000/pacientes/${id}`, paciente);
+
+  fetch(`http://localhost:3000/pacientes/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(paciente)
+  })
+  .then(res => {
+    if (!res.ok) throw new Error("Error en la actualización");
+    return res.json();
+  })
+  .then(data => {
+    console.log("Respuesta del servidor:", data);
+    cargarPacientes(); // refrescar la tabla
+  })
+  .catch(err => console.error("Error al actualizar:", err));
+}
+
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const paciente = {
+        nombre: document.getElementById('nombre').value,
+        apellido: document.getElementById('apellido').value,
+        dni: document.getElementById('dni').value,
+        telefono: document.getElementById('telefono').value
+      };
+
+      fetch('/pacientes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(paciente)
+      })
+      .then(res => res.json())
+      .then(() => {
+        cargarPacientes();
+        form.reset();
+      });
+    });
+
+    document.getElementById('lista-tab').addEventListener('shown.bs.tab', () => {
+      cargarPacientes();
+    });
+
+
+    function eliminarPaciente(id) {
+  if (confirm("¿Seguro que quieres eliminar este paciente?")) {
+    fetch(`http://localhost:3000/pacientes/${id}`, {
+  method: 'DELETE'
+})
+    .then(res => {
+      if (!res.ok) throw new Error("Error al eliminar");
+      return res.json();
+    })
+    .then(data => {
+      console.log("Paciente eliminado:", data);
+      cargarPacientes(); // refrescar la tabla
+    })
+    .catch(err => console.error("Error:", err));
+  }
+}
+
+
+
+//Traer datos a agendar cita
+let pacientesCache = [];
+let especialidadSeleccionada = '';
+let medicoSeleccionado = '';
+
+function cargarPacientesParaCita() {
+  fetch('/pacientes')
+    .then(res => res.json())
+    .then(data => {
+      pacientesCache = data;
+
+      const select = document.getElementById('pacienteSelect');
+      select.innerHTML = '<option value="">Seleccione un paciente</option>';
+
+      data.forEach(p => {
+        const option = document.createElement('option');
+        option.value = p.id;
+        option.textContent = `${p.nombre} ${p.apellido}`;
+        select.appendChild(option);
+      });
+    });
+}
+
+function cargarEspecialidades() {
+  fetch('/especialidades')
+    .then(res => res.json())
+    .then(data => {
+      const select = document.getElementById('especialidadSelect');
+      select.innerHTML = '<option value="">Seleccione una especialidad</option>';
+
+      data.forEach(item => {
+        const option = document.createElement('option');
+        option.value = item.especialidad;
+        option.textContent = item.especialidad;
+        select.appendChild(option);
+      });
+    });
+}
+function cargarMedicosPorEspecialidad(especialidad) {
+  fetch(`/medicos-por-especialidad/${encodeURIComponent(especialidad)}`)
+    .then(res => res.json())
+    .then(data => {
+      const select = document.getElementById('medicoSelect');
+      select.innerHTML = '<option value="">Seleccione un médico</option>';
+
+      data.forEach(medico => {
+        const option = document.createElement('option');
+        option.value = medico.id;
+        option.textContent = `Dr. ${medico.apellido} ${medico.nombre}`;
+        select.appendChild(option);
+      });
+
+      document.getElementById('horarioSelect').innerHTML = '<option value="">Seleccione un horario</option>';
+    });
+}
+
+function cargarHorariosDisponibles() {
+  const medicoId = document.getElementById('medicoSelect').value;
+  const fecha = document.getElementById('fechaCita').value;
+
+  if (!medicoId || !fecha) {
+    return;
+  }
+
+  fetch(`/horarios-disponibles?medico_id=${medicoId}&fecha=${fecha}`)
+    .then(res => res.json())
+    .then(data => {
+      const select = document.getElementById('horarioSelect');
+      select.innerHTML = '<option value="">Seleccione un horario</option>';
+
+      if (data.length === 0) {
+        const option = document.createElement('option');
+        option.value = '';
+        option.textContent = 'No hay horarios disponibles';
+        select.appendChild(option);
+        return;
+      }
+
+      data.forEach(hora => {
+        const option = document.createElement('option');
+        option.value = hora;
+        option.textContent = hora;
+        select.appendChild(option);
+      });
+    });
+}
+
+function cargarFiltrosAgenda() {
+  fetch('/especialidades')
+    .then(res => res.json())
+    .then(data => {
+      const select = document.getElementById('filtroEspecialidad');
+      select.innerHTML = '<option value="">Todas</option>';
+
+      data.forEach(item => {
+        const option = document.createElement('option');
+        option.value = item.especialidad;
+        option.textContent = item.especialidad;
+        select.appendChild(option);
+      });
+    });
+
+  fetch('/medicos')
+    .then(res => res.json())
+    .then(data => {
+      const select = document.getElementById('filtroMedico');
+      select.innerHTML = '<option value="">Todos</option>';
+
+      data.forEach(medico => {
+        const option = document.createElement('option');
+        option.value = medico.id;
+        option.textContent = `Dr. ${medico.apellido} ${medico.nombre}`;
+        select.appendChild(option);
+      });
+    });
+}
+
+function badgeEstado(estado) {
+  const clases = {
+    pendiente: 'bg-primary',
+    atendida: 'bg-success',
+    cancelada: 'bg-secondary',
+    no_asistio: 'bg-warning text-dark'
+  };
+
+  const textos = {
+    pendiente: 'Pendiente',
+    atendida: 'Atendida',
+    cancelada: 'Cancelada',
+    no_asistio: 'No asistió'
+  };
+
+  return `<span class="badge ${clases[estado] || 'bg-secondary'}">${textos[estado] || estado}</span>`;
+}
+
+function cargarAgendaCitas() {
+  const params = new URLSearchParams();
+
+  const fecha = document.getElementById('filtroFecha').value;
+  const especialidad = document.getElementById('filtroEspecialidad').value;
+  const medicoId = document.getElementById('filtroMedico').value;
+  const estado = document.getElementById('filtroEstado').value;
+
+  if (fecha) params.append('fecha', fecha);
+  if (especialidad) params.append('especialidad', especialidad);
+  if (medicoId) params.append('medico_id', medicoId);
+  if (estado) params.append('estado', estado);
+
+  fetch(`/citas?${params.toString()}`)
+    .then(res => res.json())
+    .then(data => {
+      const tbody = document.getElementById('tablaAgendaCitas');
+      tbody.innerHTML = '';
+
+      if (data.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="text-center">No hay citas registradas.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      data.forEach(cita => {
+        const tr = document.createElement('tr');
+
+        const botonCancelar = cita.estado === 'pendiente'
+          ? `<button class="btn btn-danger btn-sm" onclick="cancelarCita(${cita.id})">Cancelar</button>`
+          : '-';
+
+        tr.innerHTML = `
+          <td>${cita.fecha}</td>
+          <td>${cita.hora}</td>
+          <td>${cita.paciente_nombre} ${cita.paciente_apellido}</td>
+          <td>Dr. ${cita.medico_apellido} ${cita.medico_nombre}</td>
+          <td>${cita.especialidad}</td>
+          <td>${badgeEstado(cita.estado)}</td>
+          <td>${botonCancelar}</td>
+        `;
+
+        tbody.appendChild(tr);
+      });
+    });
+}
+
+function cancelarCita(id) {
+  if (!confirm('¿Seguro que quieres cancelar esta cita?')) {
+    return;
+  }
+
+  fetch(`/citas/${id}/cancelar`, {
+    method: 'PUT'
+  })
+    .then(res => {
+      if (!res.ok) {
+        return res.json().then(data => {
+          throw new Error(data.error || 'Error al cancelar cita');
+        });
+      }
+
+      return res.json();
+    })
+    .then(data => {
+      alert(data.mensaje);
+      cargarAgendaCitas();
+    })
+    .catch(err => {
+      alert(err.message);
+    });
+}
+
+
+
+document.getElementById('pacienteSelect').addEventListener('change', e => {
+  const pacienteId = Number(e.target.value);
+  const paciente = pacientesCache.find(p => p.id === pacienteId);
+
+  if (!paciente) {
+    document.getElementById('citaDni').value = '';
+    document.getElementById('citaTelefono').value = '';
+    return;
+  }
+
+  document.getElementById('citaDni').value = paciente.dni;
+  document.getElementById('citaTelefono').value = paciente.telefono;
+});
+
+document.getElementById('cita-tab').addEventListener('shown.bs.tab', () => {
+  cargarPacientesParaCita();
+  cargarEspecialidades();
+});
+
+document.getElementById('especialidadSelect').addEventListener('change', e => {
+  especialidadSeleccionada = e.target.value;
+
+  document.getElementById('medicoSelect').innerHTML = '<option value="">Seleccione un médico</option>';
+  document.getElementById('horarioSelect').innerHTML = '<option value="">Seleccione un horario</option>';
+
+  if (especialidadSeleccionada) {
+    cargarMedicosPorEspecialidad(especialidadSeleccionada);
+  }
+});
+
+document.getElementById('medicoSelect').addEventListener('change', () => {
+  cargarHorariosDisponibles();
+});
+
+document.getElementById('fechaCita').addEventListener('change', () => {
+  cargarHorariosDisponibles();
+});
+
+document.getElementById('citaForm').addEventListener('submit', e => {
+  e.preventDefault();
+
+  const cita = {
+    paciente_id: Number(document.getElementById('pacienteSelect').value),
+    medico_id: Number(document.getElementById('medicoSelect').value),
+    especialidad: document.getElementById('especialidadSelect').value,
+    fecha: document.getElementById('fechaCita').value,
+    hora: document.getElementById('horarioSelect').value
+  };
+
+  fetch('/citas', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(cita)
+  })
+    .then(res => {
+      if (!res.ok) {
+        return res.json().then(data => {
+          throw new Error(data.error || 'Error al agendar cita');
+        });
+      }
+
+      return res.json();
+    })
+    .then(data => {
+      alert(data.mensaje);
+
+      document.getElementById('citaForm').reset();
+      document.getElementById('citaDni').value = '';
+      document.getElementById('citaTelefono').value = '';
+      document.getElementById('medicoSelect').innerHTML = '<option value="">Seleccione un médico</option>';
+      document.getElementById('horarioSelect').innerHTML = '<option value="">Seleccione un horario</option>';
+
+      cargarPacientesParaCita();
+      cargarEspecialidades();
+    })
+    .catch(err => {
+      alert(err.message);
+    });
+});
+
+document.getElementById('agenda-tab').addEventListener('shown.bs.tab', () => {
+  cargarFiltrosAgenda();
+  cargarAgendaCitas();
+});
+
+document.getElementById('buscarCitasBtn').addEventListener('click', () => {
+  cargarAgendaCitas();
+});
+
+document.getElementById('limpiarFiltrosBtn').addEventListener('click', () => {
+  document.getElementById('filtroFecha').value = '';
+  document.getElementById('filtroEspecialidad').value = '';
+  document.getElementById('filtroMedico').value = '';
+  document.getElementById('filtroEstado').value = '';
+  cargarAgendaCitas();
+});
+
+function mostrarFormularioAtencion(id) {
+  document.getElementById(`observacion-${id}`).style.display = '';
+}
+
+function ocultarFormularioAtencion(id) {
+  document.getElementById(`observacion-${id}`).style.display = 'none';
+}
+
+function guardarAtencion(id) {
+  const observaciones = document.getElementById(`textoObservacion-${id}`).value;
+
+  fetch(`/citas/${id}/estado`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      estado: 'atendida',
+      observaciones
+    })
+  })
+    .then(async res => {
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Error al guardar atención');
+      }
+
+      return data;
+    })
+    .then(data => {
+      alert(data.mensaje);
+      cargarMisCitas();
+    })
+    .catch(err => {
+      alert(err.message);
+    });
+}
+
+  function mostrarMiPerfil() {
+  fetch('/mi-perfil')
+    .then(res => res.json())
+    .then(perfil => {
+      const contenido = document.getElementById('perfilContenido');
+
+      contenido.innerHTML = `
+        <p><strong>Nombre:</strong> ${perfil.nombre || '-'}</p>
+        <p><strong>Usuario:</strong> ${perfil.usuario || '-'}</p>
+        <p><strong>Rol:</strong> ${perfil.rol || '-'}</p>
+      `;
+
+      const modal = new bootstrap.Modal(document.getElementById('perfilModal'));
+      modal.show();
+    })
+    .catch(err => {
+      alert('Error al cargar perfil');
+      console.error(err);
+    });
+}
+
+  </script>
+  
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

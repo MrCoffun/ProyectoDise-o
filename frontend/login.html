@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema Clínica - Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="login-page">
+
+  <main class="login-wrapper">
+    <section class="login-card">
+      <div class="login-brand">
+        <h1>Sistema Clínica</h1>
+        <p>Acceso del personal</p>
+      </div>
+
+      <form id="loginForm">
+        <div class="mb-3">
+          <label class="form-label">Usuario</label>
+          <input id="usuario" class="form-control" type="text" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Contraseña</label>
+          <input id="password" class="form-control" type="password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+
+        <div id="loginError" class="alert alert-danger mt-3 d-none"></div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const errorBox = document.getElementById('loginError');
+      errorBox.classList.add('d-none');
+
+      const res = await fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          usuario: document.getElementById('usuario').value,
+          password: document.getElementById('password').value
+        })
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        window.location.href = data.redirect;
+      } else {
+        errorBox.textContent = data.error;
+        errorBox.classList.remove('d-none');
+      }
+    });
+  </script>
+</body>
+</html>
